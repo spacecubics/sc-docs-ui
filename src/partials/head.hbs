@@ -1,6 +1,18 @@
 {{> head-prelude}}
 {{> head-title}}
 {{> head-info}}
+    <script>
+      (function () {
+        var theme
+        try {
+          theme = window.localStorage.getItem('sc-docs-ui-theme')
+        } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+        document.documentElement.setAttribute('data-theme', theme)
+      })()
+    </script>
 {{> head-styles}}
 {{> head-meta}}
 {{> head-scripts}}
