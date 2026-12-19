@@ -38,17 +38,28 @@
   }).sort(function (a, b) {
     return a.target === b.target ? 0 : a.target.compareDocumentPosition(b.target) & 4 ? -1 : 1
   })
+  // A chapter without its own page starts at the heading above its first page.
+  ordered.forEach(function (page, index) {
+    if (!page.target.matches('.sect1 > h2')) return
+    var chapter = page.target.parentElement.previousElementSibling
+    if (chapter && chapter.matches('h1.sect0') && (!index || ordered[index - 1].target !== chapter)) page.target = chapter
+  })
   var pending = false
   function update () {
     pending = false
     var current = initial
     var toolbar = document.querySelector('.toolbar')
     var top = (toolbar ? toolbar.getBoundingClientRect().bottom : 0) + 48
-    ordered.some(function (page) {
-      if (page.target.getBoundingClientRect().top > top) return true
-      current = page
-      return false
-    })
+    if (ordered.length && window.pageYOffset > 0 &&
+      window.innerHeight + window.pageYOffset + 2 >= document.documentElement.scrollHeight) {
+      current = ordered[ordered.length - 1]
+    } else {
+      ordered.some(function (page) {
+        if (page.target.getBoundingClientRect().top > top) return true
+        current = page
+        return false
+      })
+    }
     pagesLink.setAttribute('href', current.href || sitePrefix + current.url)
     pagesLink.title = current.title || 'Read as separate pages'
   }
