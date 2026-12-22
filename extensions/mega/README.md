@@ -3,6 +3,16 @@
 Generate one HTML document per Antora component version, with a toolbar switch between individual pages and the full document.
 Requires Node.js 24 and Antora 3.2 or newer.
 
+## Links
+
+The full document is published at `full/` under each component version.
+Chapters use a short name such as `#obc-module`. Page fragments follow the
+chapter in the table of contents. For example, `hardware/elec-spec.html`
+under OBC Module uses `#obc-module:elec-spec`.
+Both modes share the same page and section fragments. Section names use
+hyphens between words, as in `#fpga:introduction:required-development-tools`.
+Existing individual links such as `#_required_development_tools` still work.
+
 ## Use
 
 1. Install the extension in your documentation repository. Replace `<tag>` with the UI release tag:

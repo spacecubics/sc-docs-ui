@@ -1,7 +1,15 @@
 <article class="doc">
-{{#with page.title}}
-<h1 class="page">{{{this}}}</h1>
-{{/with}}
+{{#if page.title}}
+<h1 class="page"{{#if page.attributes.mode-id}} id="{{page.attributes.mode-id}}"{{/if}}>
+{{~#if page.attributes.mode-alias}}<span class="anchor-alias" id="{{page.attributes.mode-alias}}"></span>{{/if~}}
+{{{page.title}}}</h1>
+{{else if page.attributes.mode-id}}
+<div id="{{page.attributes.mode-id}}">
+{{#if page.attributes.mode-alias}}
+<span class="anchor-alias" id="{{page.attributes.mode-alias}}"></span>
+{{/if}}
+</div>
+{{/if}}
 {{#if page.attributes.mega}}
 <aside class="toc embedded">
   <details>

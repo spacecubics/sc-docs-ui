@@ -83,12 +83,18 @@
   }
 }
 
-body:has([data-mega-pages]) article.doc [id] {
-  scroll-margin-top: calc(var(--toolbar-height) + 0.75rem);
+body:has(.page-mode) article.doc [id] {
+  scroll-margin-top: var(--toolbar-height);
 }
 
 /* The generated root anchor represents the whole document, including its title. */
 body:has([data-mega-pages]) article.doc > :is(h1.page, aside.toc.embedded) + div[id]:empty {
   position: absolute;
   top: 0;
+}
+
+/* Legacy fragments point to the same line as the canonical heading. */
+article.doc .anchor-alias {
+  display: block;
+  height: 0;
 }

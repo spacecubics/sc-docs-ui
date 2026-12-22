@@ -30,14 +30,16 @@
     instant ? window.scrollTo({ left: 0, top: y, behavior: 'instant' }) : window.scrollTo(0, y)
   }
 
-  window.addEventListener('load', function jumpOnLoad (e) {
+  function jumpOnLoad () {
     var fragment, target
     if ((fragment = decodeFragment(window.location.hash)) && (target = document.getElementById(fragment))) {
       jumpToAnchor.call(target, false)
       setTimeout(jumpToAnchor.bind(target, false), 250)
     }
-    window.removeEventListener('load', jumpOnLoad)
-  })
+  }
+
+  // Mode links use native fragment navigation and CSS scroll margins.
+  if (!document.querySelector('.page-mode')) window.addEventListener('load', jumpOnLoad, { once: true })
 
   Array.prototype.slice.call(document.querySelectorAll('a[href^="#"]')).forEach(function (el) {
     var fragment, target

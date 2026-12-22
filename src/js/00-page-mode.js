@@ -13,7 +13,38 @@
       picker.querySelector('summary').focus()
     }
   })
-  if (!switcher.hasAttribute('data-mega-pages')) return
+  var full = switcher.hasAttribute('data-mega-pages')
+  var modeLink = switcher.querySelector('a:not([aria-current])')
+  var fallback = modeLink.getAttribute('href')
+  var toolbar = document.querySelector('.toolbar')
+  var headings = document.querySelectorAll('article.doc :is(h1,h2,h3,h4,h5,h6,table[data-mode-href])[id]')
+  function updateSection () {
+    // Allow rounding at fractional font sizes without selecting the next subheading.
+    var top = (toolbar ? toolbar.getBoundingClientRect().bottom : 0) + 2
+    var section
+    for (var i = 0; i < headings.length; i++) {
+      var heading = headings[i]
+      if (!heading.getClientRects().length) continue
+      if (heading.getBoundingClientRect().top > top) break
+      section = heading
+    }
+    // Near the end of a short page the fragment cannot reach the toolbar.
+    if (window.innerHeight + window.pageYOffset + 2 >= document.documentElement.scrollHeight) {
+      var target = document.querySelector('article.doc :target')
+      var linked = target && target.closest('[data-mode-href]')
+      if (linked && linked.getBoundingClientRect().top >= top - 4) section = linked
+    }
+    modeLink.setAttribute('href', (section && section.dataset.modeHref) || fallback)
+  }
+  picker.addEventListener('toggle', function () {
+    if (picker.open) updateSection()
+  })
+  if (!full) {
+    window.addEventListener('scroll', function () {
+      if (picker.open) updateSection()
+    }, { passive: true })
+    return
+  }
   var pages = JSON.parse(switcher.dataset.megaPages)
   var pagesLink = switcher.querySelector('[data-page-mode-pages]')
   // Resolve from the site root, including deployments below a URL prefix.
@@ -48,7 +79,6 @@
   function update () {
     pending = false
     var current = initial
-    var toolbar = document.querySelector('.toolbar')
     var top = (toolbar ? toolbar.getBoundingClientRect().bottom : 0) + 48
     if (ordered.length && window.pageYOffset > 0 &&
       window.innerHeight + window.pageYOffset + 2 >= document.documentElement.scrollHeight) {
@@ -60,7 +90,9 @@
         return false
       })
     }
-    pagesLink.setAttribute('href', current.href || sitePrefix + current.url)
+    fallback = current.href + (current.fragment || '')
+    if (picker.open) updateSection()
+    else pagesLink.setAttribute('href', fallback)
     pagesLink.title = current.title || 'Read as separate pages'
   }
   window.addEventListener('scroll', function () {
