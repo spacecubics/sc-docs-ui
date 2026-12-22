@@ -2,6 +2,13 @@
 {{#with page.title}}
 <h1 class="page">{{{this}}}</h1>
 {{/with}}
+{{#if page.attributes.mega}}
+<aside class="toc embedded">
+  <details>
+    <summary>{{or page.attributes.toctitle 'Contents'}}</summary>
+  </details>
+</aside>
+{{/if}}
 {{{page.contents}}}
 {{> pagination}}
 {{> footer-content}}

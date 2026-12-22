@@ -5,7 +5,7 @@
   if (!sidebar) return
   if (document.querySelector('body.-toc')) return sidebar.parentNode.removeChild(sidebar)
   var levels = parseInt(sidebar.dataset.levels || 2, 10)
-  if (levels < 0) return
+  if (levels < 0) return sidebar.parentNode.removeChild(sidebar)
 
   var articleSelector = 'article.doc'
   var article = document.querySelector(articleSelector)
@@ -57,7 +57,10 @@
   menu.appendChild(sections)
 
   var startOfContent = !document.getElementById('toc') && article.querySelector('h1.page ~ :not(.is-before-toc)')
-  if (startOfContent) {
+  var embeddedDetails = article.querySelector(':scope > aside.toc.embedded > details')
+  if (embeddedDetails) {
+    embeddedDetails.appendChild(menu.cloneNode(true))
+  } else if (startOfContent) {
     var embeddedToc = document.createElement('aside')
     embeddedToc.className = 'toc embedded'
     embeddedToc.appendChild(menu.cloneNode(true))

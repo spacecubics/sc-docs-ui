@@ -8,7 +8,9 @@
   width: 100%;
 }
 
-body.-toc aside.toc.sidebar {
+body.-toc aside.toc.embedded,
+body.-toc aside.toc.sidebar,
+body:not(:has(aside.toc.sidebar)) aside.toc.embedded {
   display: none;
 }
 
