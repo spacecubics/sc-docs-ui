@@ -33,7 +33,7 @@ module.exports = (src, dest, preview) => async () => {
     },
     outfile: path.join(dest, 'js/site.js'),
   })
-  for await (const file of glob('js/vendor/*.js', { cwd: src })) {
+  for await (const file of glob(['js/theme.js', 'js/vendor/*.js'], { cwd: src })) {
     await esbuild.build({
       ...jsOptions,
       entryPoints: [path.join(src, file)],

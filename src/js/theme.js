@@ -1,4 +1,4 @@
-;(function () {
+(function () {
   'use strict'
 
   var storageKey = 'sc-docs-ui-theme'
@@ -24,7 +24,10 @@
   function applyPreference () {
     var theme = preference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preference
     document.documentElement.setAttribute('data-theme', theme)
-    if (!button) return
+    if (button) updateButton()
+  }
+
+  function updateButton () {
     var label = 'Theme: ' + labels[preference] + '. Switch to ' + labels[nextPreference()]
     button.setAttribute('data-theme-preference', preference)
     button.setAttribute('aria-label', label)
@@ -33,8 +36,8 @@
 
   function initialize () {
     button = document.querySelector('[data-theme-switcher]')
-    applyPreference()
     if (!button) return
+    updateButton()
     button.disabled = false
     button.addEventListener('click', function () {
       preference = nextPreference()
@@ -57,9 +60,5 @@
   })
 
   applyPreference()
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initialize)
-  } else {
-    initialize()
-  }
+  document.addEventListener('DOMContentLoaded', initialize)
 })()
