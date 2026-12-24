@@ -1,11 +1,9 @@
 article.doc > footer.footer {
   background: transparent;
-  color: var(--footer-font-color);
   font-size: calc(15 / var(--rem-base) * 1rem);
   line-height: var(--footer-line-height);
   margin-top: auto;
   padding: 2rem 1rem 1rem;
-  text-align: center;
 }
 
 article.doc > footer.footer::before {
@@ -13,6 +11,11 @@ article.doc > footer.footer::before {
   content: "";
   display: block;
   margin-bottom: 1rem;
+}
+
+.footer {
+  color: var(--footer-font-color);
+  text-align: center;
 }
 
 .footer p {

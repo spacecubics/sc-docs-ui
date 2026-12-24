@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="{{or page.attributes.lang 'en'}}">
+  <head>
+{{#if notFound}}
+{{> head defaultPageTitle='Page Not Found'}}
+{{else}}
+{{> head defaultPageTitle='Documentation'}}
+{{/if}}
+  </head>
+  <body class="home-page">
+    <header class="header hide-for-print">
+      <nav class="toolbar home-toolbar" aria-label="Site controls">
+{{> header-brand homeUrl=(relativize site.homeUrl)}}
+        <div class="toolbar-spacer"></div>
+{{> theme-switcher}}
+      </nav>
+    </header>
+    <main class="home-main">
+      <section class="home-intro" aria-labelledby="home-title">
+        <div class="home-copy">
+{{#if notFound}}
+          <h1 id="home-title">Page Not Found</h1>
+          <div class="doc home-body">
+            <div class="paragraph">
+              <p>The page you requested could not be found.<br>
+              <a href="{{{relativize (or site.homeUrl '/')}}}">Back to documentation</a></p>
+            </div>
+          </div>
+{{else}}
+          <h1 id="home-title">{{{or page.title 'Documentation'}}}</h1>
+{{#unless (eq page.origin.descriptor.ext.catalog.body 'below')}}
+          <div class="doc home-body">{{{page.contents}}}</div>
+{{/unless}}
+{{/if}}
+        </div>
+        <div class="home-emblem brand-stacked" aria-hidden="true">
+          <img class="brand-light" src="{{{uiRootPath}}}/img/sc-logo-stacked-black.png" alt="">
+          <img class="brand-dark" src="{{{uiRootPath}}}/img/sc-logo-stacked-white.png" alt="">
+        </div>
+      </section>
+{{#unless notFound}}
+{{#with (home-catalog page site.components)}}
+      <section class="home-catalog home-{{layout}}" aria-labelledby="home-catalog-title">
+        <h2 class="home-catalog-heading" id="home-catalog-title">{{heading}}</h2>
+        <ul class="home-components">
+{{#each products}}
+          <li class="home-component">
+{{#if (and ../cards image)}}
+            <img class="home-photo" src="_images/{{image}}" alt="">
+{{/if}}
+            <div>
+              <h3>{{title}}</h3>
+{{#if description}}
+              <p>{{description}}</p>
+{{/if}}
+            </div>
+            <div class="home-actions">
+{{#each editions}}
+              <a class="home-open" href="{{{relativize url}}}" aria-label="{{label}} · {{../title}}">{{label}}</a>
+{{/each}}
+            </div>
+          </li>
+{{/each}}
+        </ul>
+      </section>
+{{/with}}
+{{#if (eq page.origin.descriptor.ext.catalog.body 'below')}}
+      <div class="doc home-body">{{{page.contents}}}</div>
+{{/if}}
+{{/unless}}
+    </main>
+{{> footer-content}}
+{{> footer-scripts}}
+  </body>
+</html>

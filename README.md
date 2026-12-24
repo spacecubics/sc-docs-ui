@@ -18,6 +18,56 @@ Antora UI for Space Cubics documentation.
 To enable switching between individual pages and the full document, install and configure the optional [MEGA extension](extensions/mega/README.md).
 The mode switch stays hidden when the extension is not enabled or the page has no full-document export.
 
+## Home page
+
+Set the start page in `antora-playbook.yml`.
+
+```yaml
+site:
+  start_page: top::index.adoc
+```
+
+Set the title and body in `top/modules/ROOT/pages/index.adoc`. A block image in the introduction replaces the default emblem.
+
+The catalog links to the latest version of each component except `top`.
+Optionally customize it in `top/antora.yml`.
+
+```yaml
+ext:
+  catalog:
+    layout: cards
+    heading: Products
+    body: above
+    products:
+      scobc-a1:
+        title: SC-OBC Module A1
+        lang-variations: [scobc-a1-ja]
+        description: On-board computer for CubeSats
+        image: scobc-a1.jpg
+```
+
+| Setting | Options | Default |
+| --- | --- | --- |
+| `layout` | `list` (rows), `cards` (grid) | `list` |
+| `heading` | Catalog title | `Browse documents` |
+| `body` | `above` or `below` the catalog | `above` |
+
+Use component names as `products` keys. Listed products appear first in the specified order.
+Store card images in `top/modules/ROOT/assets/images/`.
+
+### Languages
+
+Set `lang-variations` to the additional component names only, in display order.
+Single-language products show **Open**. Multilingual products show **English** (`en`, default) or **Japanese** (`ja`).
+
+Set `page-lang` in `antora.yml` per component or in `antora-playbook.yml` site-wide.
+
+```yaml
+asciidoc:
+  attributes:
+    page-lang: ja
+```
+
 ## Development
 
 Requires Nix with flakes enabled. Run these commands from the repository root:

@@ -1,0 +1,48 @@
+.header-brand,
+.brand-stacked {
+  overflow: hidden;
+  position: relative;
+}
+
+.header-brand {
+  flex: none;
+  height: 1.73rem;
+  width: 8.3rem;
+}
+
+/* Crop the transparent margins in the horizontal wordmark. */
+.header-brand img {
+  height: auto;
+  left: -14.45%;
+  max-width: none;
+  position: absolute;
+  top: -104.5%;
+  width: 128.9%;
+}
+
+.brand-stacked {
+  aspect-ratio: 1200 / 640;
+}
+
+.brand-stacked img {
+  height: auto;
+  width: 100%;
+}
+
+/* Match the black asset's transparent margins to the 1200 × 640 white asset. */
+.brand-stacked .brand-light {
+  left: calc(-89 / 1200 * 100%);
+  max-width: none;
+  position: absolute;
+  top: calc(-363 / 640 * 100%);
+  width: calc(1378 / 1200 * 100%);
+}
+
+.brand-dark,
+[data-theme="dark"] .brand-light {
+  display: none;
+}
+
+[data-theme="dark"] .brand-dark {
+  display: block;
+}

@@ -2,22 +2,34 @@ antoraVersion: '3.1.0'
 site:
   url: http://localhost:5252
   title: Space Cubics Documentation
-  homeUrl: &home_url /index.html
+  homeUrl: /home.html
   components:
   - &component
     name: ui-preview
     title: UI Preview
-    url: *home_url
+    url: /index.html
     versions:
+    - version: next
+      displayVersion: Next
+      prerelease: true
+      url: /index.html#next
     - &component_version
       title: UI Preview
-      url: *home_url
+      url: /index.html
       version: preview
       displayVersion: Preview
+    - version: '1.0'
+      url: /index.html#archive
     latestVersion: *component_version
+  - name: guide
+    title: Quick Start
+    url: /index.html
+    versions:
+    - version: latest
+      url: /index.html
 page:
-  url: *home_url
-  home: true
+  url: /index.html
+  home: false
   title: UI Preview
   component: *component
   componentVersion: *component_version
@@ -30,17 +42,17 @@ page:
     private: false
   breadcrumbs:
   - content: UI Preview
-    url: *home_url
+    url: /index.html
     urlType: internal
   versions:
   - version: preview
     displayVersion: Preview
-    url: *home_url
+    url: /index.html
   navigation:
   - root: true
     items:
     - content: UI Preview
-      url: *home_url
+      url: /index.html
       urlType: internal
       items:
       - content: Cu Solet

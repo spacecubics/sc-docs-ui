@@ -36,7 +36,7 @@ module.exports = (src, previewSrc, previewDest) => async () => {
     const uiModel = {
       ...baseUiModel,
       env: process.env,
-      page: { ...baseUiModel.page },
+      page: { ...baseUiModel.page, url: '/' + file.replace(/\.adoc$/, '.html') },
       siteRootPath,
       uiRootPath: path.posix.join(siteRootPath, '_'),
     }

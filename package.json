@@ -41,6 +41,7 @@
   "private": true,
   "packageManager": "pnpm@12.9.0",
   "scripts": {
+    "test": "node --test",
     "lint": "gulp lint",
     "format": "gulp format",
     "build": "gulp bundle",

@@ -1,3 +1,6 @@
+{{#if (or page.home (and site.homeUrl (eq page.url site.homeUrl)))}}
+{{> home-page}}
+{{else}}
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -8,3 +11,4 @@
 {{> footer-scripts}}
   </body>
 </html>
+{{/if}}
