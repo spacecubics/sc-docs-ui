@@ -42,17 +42,6 @@
     padding-top: 2rem;
   }
 
-  .navbar {
-    background: none;
-    color: inherit;
-    position: absolute;
-  }
-
-  .navbar * {
-    color: inherit !important;
-  }
-
-  .navbar > :not(.navbar-brand),
   .nav-container,
   .toolbar,
   aside.toc,

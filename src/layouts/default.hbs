@@ -2,11 +2,12 @@
 {{> home-page}}
 {{else}}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{or page.attributes.lang (or page.componentVersion.asciidoc.attributes.page-lang 'en')}}">
   <head>
 {{> head defaultPageTitle='Untitled'}}
   </head>
   <body class="article{{#with (or page.attributes.role page.role)}} {{{this}}}{{/with}}">
+{{> header}}
 {{> body}}
 {{> footer-scripts}}
   </body>

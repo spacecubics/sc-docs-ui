@@ -1,6 +1,9 @@
 ;(function () {
   'use strict'
 
+  var decodeFragment = require('./decode-fragment')
+  var scrollItemToMidpoint = require('./scroll-item-to-midpoint')
+
   var SECT_CLASS_RX = /^sect(\d)$/
 
   var navContainer = document.querySelector('.nav-container')
@@ -11,11 +14,28 @@
 
   navToggle.addEventListener('click', showNav)
   navContainer.addEventListener('click', trapEvent)
+  navContainer.addEventListener('click', function (event) {
+    if (event.target.closest('a[href]') && navToggle.classList.contains('is-active')) hideNav(event)
+  })
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && navToggle.classList.contains('is-active') && !navContainer.querySelector('details[open]')) {
+      hideNav(event)
+      navToggle.focus()
+    }
+  })
+  window.addEventListener('resize', function () {
+    nav.style.height = ''
+    if (window.innerWidth >= 1024 && navToggle.classList.contains('is-active')) hideNav()
+  })
 
-  var menuPanel = navContainer.querySelector('[data-panel=menu]')
+  document.addEventListener('drawer-open', function (event) {
+    if (event.detail !== 'nav') hideNav()
+  })
+
+  var menuPanel = navContainer.querySelector('.nav-panel-menu')
   if (!menuPanel) return
-  var explorePanel = navContainer.querySelector('[data-panel=explore]')
 
+  var initiallyExpanded = find(menuPanel, '.nav-item.is-active')
   var currentPageItem = menuPanel.querySelector('.is-current-page')
   var originalPageItem = currentPageItem
   if (currentPageItem) {
@@ -40,7 +60,7 @@
     navMenuToggle.addEventListener('click', function () {
       var collapse = !this.classList.toggle('is-active')
       find(menuPanel, '.nav-item > .nav-item-toggle').forEach(function (btn) {
-        collapse ? btn.parentElement.classList.remove('is-active') : btn.parentElement.classList.add('is-active')
+        setExpanded(btn.parentElement, !collapse)
       })
       if (currentPageItem) {
         if (collapse) activateCurrentPath(currentPageItem)
@@ -48,15 +68,6 @@
       } else {
         menuPanel.scrollTop = 0
       }
-    })
-  }
-
-  if (explorePanel) {
-    explorePanel.querySelector('.context').addEventListener('click', function () {
-      // NOTE logic assumes there are only two panels
-      find(nav, '[data-panel]').forEach(function (panel) {
-        panel.classList.toggle('is-active')
-      })
     })
   }
 
@@ -69,10 +80,10 @@
     var navLink
     var hash = window.location.hash
     if (hash) {
-      if (hash.indexOf('%')) hash = decodeURIComponent(hash)
-      navLink = menuPanel.querySelector('.nav-link[href="' + hash + '"]')
+      var fragment = decodeFragment(hash)
+      navLink = fragmentLinks.get(fragment)
       if (!navLink) {
-        var targetNode = document.getElementById(hash.slice(1))
+        var targetNode = document.getElementById(fragment)
         if (targetNode) {
           var current = targetNode
           var ceiling = document.querySelector('article.doc')
@@ -80,7 +91,7 @@
             var id = current.id
             // NOTE: look for section heading
             if (!id && (id = SECT_CLASS_RX.test(current.className))) id = (current.firstElementChild || {}).id
-            if (id && (navLink = menuPanel.querySelector('.nav-link[href="#' + id + '"]'))) break
+            if (id && (navLink = fragmentLinks.get(id))) break
           }
         }
       }
@@ -95,7 +106,11 @@
     }
     if (navItem === currentPageItem) return
     find(menuPanel, '.nav-item.is-active').forEach(function (el) {
-      el.classList.remove('is-active', 'is-current-path', 'is-current-page')
+      setExpanded(el, false)
+      el.classList.remove('is-current-path', 'is-current-page')
+    })
+    initiallyExpanded.forEach(function (el) {
+      setExpanded(el, true)
     })
     navItem.classList.add('is-current-page')
     currentPageItem = navItem
@@ -103,7 +118,12 @@
     scrollItemToMidpoint(menuPanel, navLink)
   }
 
-  if (menuPanel.querySelector('.nav-link[href^="#"]')) {
+  var fragmentLinks = new Map()
+  find(menuPanel, '.nav-link[href^="#"]').forEach(function (link) {
+    var id = decodeFragment(link.hash)
+    if (!fragmentLinks.has(id)) fragmentLinks.set(id, link)
+  })
+  if (fragmentLinks.size) {
     if (window.location.hash) onHashChange()
     window.addEventListener('hashchange', onHashChange)
   }
@@ -113,15 +133,24 @@
     var ancestor = navItem.parentNode
     while (!(ancestorClasses = ancestor.classList).contains('nav-menu')) {
       if (ancestor.tagName === 'LI' && ancestorClasses.contains('nav-item')) {
-        ancestorClasses.add('is-active', 'is-current-path')
+        setExpanded(ancestor, true)
+        ancestorClasses.add('is-current-path')
       }
       ancestor = ancestor.parentNode
     }
-    navItem.classList.add('is-active')
+    setExpanded(navItem, true)
+  }
+
+  function setExpanded (item, expanded) {
+    item.classList.toggle('is-active', expanded)
+    var button = item.querySelector(':scope > .nav-item-toggle')
+    if (button) button.setAttribute('aria-expanded', String(expanded))
   }
 
   function toggleActive () {
-    if (this.classList.toggle('is-active')) {
+    var expanded = !this.classList.contains('is-active')
+    setExpanded(this, expanded)
+    if (expanded) {
       var padding = parseFloat(window.getComputedStyle(this).marginTop)
       var rect = this.getBoundingClientRect()
       var menuPanelRect = menuPanel.getBoundingClientRect()
@@ -133,35 +162,37 @@
   function showNav (e) {
     if (navToggle.classList.contains('is-active')) return hideNav(e)
     trapEvent(e)
+    document.dispatchEvent(new CustomEvent('drawer-open', { detail: 'nav' }))
     var html = document.documentElement
     html.classList.add('is-clipped--nav')
     navToggle.classList.add('is-active')
+    navToggle.setAttribute('aria-expanded', 'true')
     navContainer.classList.add('is-active')
     var bounds = nav.getBoundingClientRect()
     var expectedHeight = window.innerHeight - Math.round(bounds.top)
     if (Math.round(bounds.height) !== expectedHeight) nav.style.height = expectedHeight + 'px'
+    if (currentPageItem) {
+      var panel = window.getComputedStyle(menuPanel).overflowY === 'visible' ? nav : menuPanel
+      scrollItemToMidpoint(panel, currentPageItem.querySelector('.nav-link'))
+    }
     html.addEventListener('click', hideNav)
   }
 
   function hideNav (e) {
-    trapEvent(e)
+    if (e) trapEvent(e)
     var html = document.documentElement
     html.classList.remove('is-clipped--nav')
     navToggle.classList.remove('is-active')
+    navToggle.setAttribute('aria-expanded', 'false')
     navContainer.classList.remove('is-active')
+    navContainer.querySelectorAll('details[open]').forEach(function (details) {
+      details.open = false
+    })
     html.removeEventListener('click', hideNav)
   }
 
   function trapEvent (e) {
     e.stopPropagation()
-  }
-
-  function scrollItemToMidpoint (panel, el) {
-    var rect = panel.getBoundingClientRect()
-    var effectiveHeight = rect.height
-    var navStyle = window.getComputedStyle(nav)
-    if (navStyle.position === 'sticky') effectiveHeight -= rect.top - parseFloat(navStyle.top)
-    panel.scrollTop = Math.max(0, (el.getBoundingClientRect().height - effectiveHeight) * 0.5 + el.offsetTop)
   }
 
   function find (from, selector) {

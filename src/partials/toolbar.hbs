@@ -1,12 +1,14 @@
-<div class="toolbar" role="navigation">
+<nav class="toolbar" aria-label="Document controls">
 {{> nav-toggle}}
-  {{#with site.homeUrl}}
-  <a href="{{{relativize this}}}" class="home-link{{#if @root.page.home}} is-current{{/if}}"></a>
-  {{/with}}
-{{> breadcrumbs}}
+{{> header-brand homeUrl=(or site.url siteRootPath)}}
+  <span class="header-divider" aria-hidden="true"></span>
+  <a class="header-title" href="{{{relativize (or page.componentVersion.url site.homeUrl)}}}">{{or page.componentVersion.title site.title}}</a>
+{{> repository-link}}
 {{> page-versions}}
-<div class="toolbar-spacer"></div>
 {{> page-mode}}
-{{> theme-switcher}}
-{{> edit-this-page}}
-</div>
+  <div class="toolbar-spacer"></div>
+{{> theme-switcher mobileTarget="nav-mobile-icons"}}
+  <button type="button" class="toc-toggle" aria-label="Toggle table of contents" aria-controls="page-toc" aria-expanded="false" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+</nav>

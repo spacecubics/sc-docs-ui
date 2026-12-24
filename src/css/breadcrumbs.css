@@ -1,38 +1,75 @@
-.breadcrumbs {
-  display: none;
-  flex: 1 1;
-  padding: 0 0.5rem 0 0.75rem;
-  line-height: var(--nav-line-height);
+.doc .breadcrumbs {
+  color: var(--toc-font-color);
+  font-size: calc(13 / var(--rem-base) * 1rem);
+  font-weight: var(--body-font-weight-bold);
+  line-height: 1.4;
+  margin-top: 1rem;
 }
 
-@media screen and (min-width: 1024px) {
-  .breadcrumbs {
-    display: block;
-  }
-}
-
-a + .breadcrumbs {
-  padding-left: 0.05rem;
-}
-
-.breadcrumbs ul {
+.doc .breadcrumbs ol {
+  align-items: center;
   display: flex;
   flex-wrap: wrap;
+  gap: 0.35rem 0;
+  list-style: none;
   margin: 0;
   padding: 0;
-  list-style: none;
 }
 
 .breadcrumbs li {
-  display: inline;
-  margin: 0;
+  align-items: center;
+  display: inline-flex;
+  min-width: 0;
 }
 
-.breadcrumbs li::after {
-  content: "/";
-  padding: 0 0.5rem;
+.breadcrumbs li + li::before {
+  border-right: 1px solid currentcolor;
+  border-top: 1px solid currentcolor;
+  content: "";
+  flex: none;
+  height: 0.3rem;
+  margin: 0 0.65rem;
+  opacity: 0.6;
+  transform: rotate(45deg);
+  width: 0.3rem;
 }
 
-.breadcrumbs li:last-of-type::after {
-  content: none;
+.doc .breadcrumbs a {
+  color: inherit;
+}
+
+.doc .breadcrumbs a:hover,
+.doc .breadcrumbs a:focus-visible {
+  color: var(--heading-font-color);
+  font-weight: var(--body-font-weight-bold);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.breadcrumbs a:focus-visible {
+  outline: 2px solid var(--link-font-color);
+  outline-offset: 3px;
+}
+
+.breadcrumbs [aria-current="page"] {
+  color: var(--heading-font-color);
+}
+
+.breadcrumb-home {
+  display: inline-flex;
+  padding: 0.2rem 0;
+}
+
+.breadcrumb-home svg {
+  fill: none;
+  height: 0.9rem;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+  width: 0.9rem;
+}
+
+.doc .breadcrumbs + h1.page {
+  margin-top: 0.65rem;
 }

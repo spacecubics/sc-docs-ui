@@ -56,15 +56,42 @@
   if (tables.length) sections.appendChild(createSection('Tables', createCaptionList(tables)))
   menu.appendChild(sections)
 
-  var startOfContent = !document.getElementById('toc') && article.querySelector('h1.page ~ :not(.is-before-toc)')
   var embeddedDetails = article.querySelector(':scope > aside.toc.embedded > details')
-  if (embeddedDetails) {
-    embeddedDetails.appendChild(menu.cloneNode(true))
-  } else if (startOfContent) {
-    var embeddedToc = document.createElement('aside')
-    embeddedToc.className = 'toc embedded'
-    embeddedToc.appendChild(menu.cloneNode(true))
-    startOfContent.parentNode.insertBefore(embeddedToc, startOfContent)
+  if (embeddedDetails) embeddedDetails.appendChild(menu.cloneNode(true))
+
+  var tocToggle = document.querySelector('.toc-toggle')
+  if (tocToggle) {
+    tocToggle.hidden = false
+    tocToggle.addEventListener('click', function (event) {
+      event.stopPropagation()
+      var open = !sidebar.classList.contains('is-active')
+      document.dispatchEvent(new CustomEvent('drawer-open', { detail: 'toc' }))
+      sidebar.classList.toggle('is-active', open)
+      tocToggle.setAttribute('aria-expanded', String(open))
+      document.documentElement.classList.toggle('is-clipped--toc', open)
+      if (open) sidebar.querySelector('a').focus()
+    })
+    document.addEventListener('click', function (event) {
+      if (!sidebar.contains(event.target) || event.target.closest('a')) closeToc()
+    })
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && sidebar.classList.contains('is-active')) {
+        closeToc()
+        tocToggle.focus()
+      }
+    })
+    document.addEventListener('drawer-open', function (event) {
+      if (event.detail !== 'toc') closeToc()
+    })
+    window.addEventListener('resize', function () {
+      if (window.innerWidth >= 1280) closeToc()
+    })
+  }
+
+  function closeToc () {
+    sidebar.classList.remove('is-active')
+    tocToggle.setAttribute('aria-expanded', 'false')
+    document.documentElement.classList.remove('is-clipped--toc')
   }
 
   window.addEventListener('load', function () {
@@ -75,7 +102,8 @@
   function onScroll () {
     var scrolledBy = window.pageYOffset
     var buffer = getNumericStyleVal(document.documentElement, 'fontSize') * 1.15
-    var ceil = article.offsetTop
+    var header = document.querySelector('.header')
+    var ceil = header ? header.getBoundingClientRect().bottom : 0
     if (scrolledBy && window.innerHeight + scrolledBy + 2 >= document.documentElement.scrollHeight) {
       lastActiveFragment = Array.isArray(lastActiveFragment) ? lastActiveFragment : Array(lastActiveFragment || 0)
       var activeFragments = []

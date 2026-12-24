@@ -1,10 +1,10 @@
 {{#if page.attributes.mega-url}}
-<nav class="page-mode hide-for-print" aria-label="Page mode"{{#if page.attributes.mega}} data-mega-pages="{{page.attributes.mega-pages}}"{{/if}}>
-  <details class="page-mode-picker">
+<nav data-mobile-target="nav-mobile-controls" class="page-mode hide-for-print" aria-label="Page mode"{{#if page.attributes.mega}} data-mega-pages="{{page.attributes.mega-pages}}"{{/if}}>
+  <details class="page-mode-picker dropdown">
     <summary>{{#if page.attributes.mega}}Full document{{else}}Individual pages{{/if}}</summary>
-    <div class="page-mode-options">
-      <a href="{{{relativize page.attributes.pages-url}}}" data-page-mode-pages{{#unless page.attributes.mega}} aria-current="page"{{/unless}}>Individual pages</a>
-      <a href="{{{relativize page.attributes.mega-url}}}"{{#if page.attributes.mega}} aria-current="page"{{/if}}>Full document</a>
+    <div class="page-mode-options dropdown-menu">
+      <a href="{{{relativize page.attributes.pages-url}}}" data-page-mode-pages{{#unless page.attributes.mega}} aria-current="page"{{/unless}}><span>Individual pages</span></a>
+      <a href="{{{relativize page.attributes.mega-url}}}"{{#if page.attributes.mega}} aria-current="page"{{/if}}><span>Full document</span></a>
     </div>
   </details>
 </nav>

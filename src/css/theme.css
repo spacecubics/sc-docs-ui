@@ -7,16 +7,12 @@
 
   --body-background: var(--color-dark-90);
   --body-font-color: var(--color-dark-30);
-  --article-background: var(--color-dark-90);
-  --content-frame-background: var(--color-dark-90);
   --toc-embedded-background: var(--color-dark-90);
   --panel-background: var(--color-dark-80);
   --panel-border-color: var(--color-dark-70);
-  --toolbar-background: var(--color-dark-90);
   --toolbar-border-color: var(--color-dark-70);
   --toolbar-font-color: var(--color-dark-30);
   --toolbar-muted-color: var(--color-dark-40);
-  --page-version-menu-background: var(--color-dark-80);
   --page-version-missing-font-color: var(--color-dark-40);
   --doc-font-color: var(--color-dark-30);
   --heading-font-color: var(--color-dark-10);
@@ -48,16 +44,11 @@
   --toc-font-color: var(--color-dark-30);
   --toc-heading-font-color: var(--color-dark-30);
   --toc-border-color: var(--color-dark-70);
-  --footer-background: var(--color-dark-80);
   --footer-font-color: var(--color-dark-30);
   --footer-link-font-color: var(--color-dark-10);
   --scrollbar-track-color: var(--color-dark-90);
   --scrollbar-thumb-color: var(--color-dark-70);
   --scrollbar_hover-thumb-color: var(--color-dark-60);
-}
-
-.toolbar-spacer {
-  flex: 1 1 auto;
 }
 
 .toolbar-theme-switcher {

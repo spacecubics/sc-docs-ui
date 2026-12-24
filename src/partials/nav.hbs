@@ -1,11 +1,14 @@
-<div class="nav-container"{{#if page.component}} data-component="{{page.component.name}}" data-version="{{page.version}}"{{/if}}>
+<div id="documentation-nav" class="nav-container">
   <aside class="nav">
-    <a class="nav-brand" href="{{{or site.url siteRootPath}}}">
-      <img class="nav-brand-logo" src="{{{uiRootPath}}}/img/sc-logo.png" alt="{{site.title}}">
-    </a>
-    <div class="panels">
-{{> nav-menu}}
-{{> nav-explore}}
+    <div id="nav-mobile-controls" class="nav-mobile-controls">
+      <a class="nav-brand" href="{{{or site.url siteRootPath}}}" aria-label="Space Cubics documentation home">
+        <span class="brand-stacked">
+          <img class="brand-light" src="{{{uiRootPath}}}/img/sc-logo-stacked-black.png" alt="Space Cubics">
+          <img class="brand-dark" src="{{{uiRootPath}}}/img/sc-logo-stacked-white.png" alt="Space Cubics">
+        </span>
+      </a>
+      <div id="nav-mobile-icons" class="nav-mobile-icons"></div>
     </div>
+{{> nav-menu}}
   </aside>
 </div>

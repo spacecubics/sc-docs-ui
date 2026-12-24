@@ -1,3 +1,9 @@
+.body {
+  margin: 0 auto;
+  max-width: var(--layout-max-width);
+  min-height: calc(100vh - var(--toolbar-height));
+}
+
 @media screen and (min-width: 1024px) {
   .body {
     display: flex;

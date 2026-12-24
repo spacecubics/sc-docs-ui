@@ -1,18 +1,11 @@
 ;(function () {
   'use strict'
 
+  var decodeFragment = require('./decode-fragment')
+
   var switcher = document.querySelector('.page-mode')
   if (!switcher) return
   var picker = switcher.querySelector('details')
-  document.addEventListener('click', function (event) {
-    if (!picker.contains(event.target) || event.target.closest('a')) picker.open = false
-  })
-  document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape' && picker.open) {
-      picker.open = false
-      picker.querySelector('summary').focus()
-    }
-  })
   var full = switcher.hasAttribute('data-mega-pages')
   var modeLink = switcher.querySelector('a:not([aria-current])')
   var fallback = modeLink.getAttribute('href')
@@ -54,7 +47,7 @@
   var sitePrefix = new URL(pagesLink.href).pathname.slice(0, -initial.url.length)
   pages.forEach(function (page) {
     page.href = sitePrefix + page.url
-    page.target = page.fragment && document.getElementById(decodeURIComponent(page.fragment.slice(1)))
+    page.target = page.fragment && document.getElementById(decodeFragment(page.fragment))
   })
   document.querySelectorAll('.nav-menu a[href]').forEach(function (link) {
     var target = new URL(link.href)

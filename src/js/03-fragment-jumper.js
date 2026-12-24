@@ -1,14 +1,12 @@
 ;(function () {
   'use strict'
 
+  var decodeFragment = require('./decode-fragment')
+
   var article = document.querySelector('article.doc')
   if (!article) return
   var toolbar = document.querySelector('.toolbar')
   var supportsScrollToOptions = 'scrollTo' in document.documentElement
-
-  function decodeFragment (hash) {
-    return hash && (~hash.indexOf('%') ? decodeURIComponent(hash) : hash).slice(1)
-  }
 
   function computePosition (el, sum) {
     return article.contains(el) ? computePosition(el.offsetParent, el.offsetTop + sum) : sum

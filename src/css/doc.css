@@ -35,18 +35,26 @@
   margin: 1rem 0 0;
 }
 
-.doc > h1.page:first-child {
+.doc h1 {
+  font-weight: var(--body-font-weight-bold);
+}
+
+.doc > h1.page {
   font-size: calc(36 / var(--rem-base) * 1rem);
-  margin: 1.5rem 0;
+  margin: 1rem 0;
+}
+
+.doc [id] {
+  scroll-margin-top: calc(var(--toolbar-height) + 1rem);
 }
 
 @media screen and (min-width: 769px) {
-  .doc > h1.page:first-child {
-    margin-top: 2.5rem;
+  .doc > h1.page {
+    margin-top: 1.25rem;
   }
 }
 
-.doc > h1.page:first-child + aside.toc.embedded {
+.doc > h1.page + aside.toc.embedded {
   margin-top: -0.5rem;
 }
 

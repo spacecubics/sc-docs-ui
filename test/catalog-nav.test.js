@@ -24,6 +24,24 @@ test('empty product entries set the order and inherit component metadata', () =>
   ])
 })
 
+test('a nested link stays centered even when its offset parent is the list item', () => {
+  const scrollItemToMidpoint = require('../src/js/scroll-item-to-midpoint')
+  const panel = { scrollTop: 300, clientHeight: 400, getBoundingClientRect: () => ({ top: 80 }) }
+  const link = { offsetTop: 0, getBoundingClientRect: () => ({ top: 80 + 900 - panel.scrollTop, height: 20 }) }
+  scrollItemToMidpoint(panel, link)
+  assert.equal(panel.scrollTop, 710)
+  scrollItemToMidpoint(panel, link)
+  assert.equal(panel.scrollTop, 710)
+})
+
+test('fragment decoding handles plain, encoded and malformed anchors', () => {
+  const decodeFragment = require('../src/js/decode-fragment')
+  assert.equal(decodeFragment('#plain'), 'plain')
+  assert.equal(decodeFragment('#%E7%AB%A0%22'), '章"')
+  assert.equal(decodeFragment('#%2520'), '%20')
+  assert.equal(decodeFragment('#%E0%A4'), '%E0%A4')
+})
+
 test('an empty site or the top component alone has no catalog', () => {
   assert.equal(catalog({}, {}), undefined)
   assert.equal(catalog({}, { top: { name: 'top' } }), undefined)

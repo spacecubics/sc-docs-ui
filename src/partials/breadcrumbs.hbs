@@ -1,20 +1,26 @@
-<nav class="breadcrumbs" aria-label="breadcrumbs">
-  {{#if page.breadcrumbs}}
-  <ul>
-    {{#with page.componentVersion}}
-    {{#if (and ./title (ne ./title @root.page.breadcrumbs.0.content))}}
-    <li><a href="{{{relativize ./url}}}">{{{./title}}}</a></li>
-    {{/if}}
-    {{/with}}
-    {{#each page.breadcrumbs}}
+<nav class="breadcrumbs hide-for-print" aria-label="Breadcrumb">
+  <ol>
     <li>
-    {{~#if (and ./url (eq ./urlType 'internal'))~}}
-    <a href="{{{relativize ./url}}}">{{{./content}}}</a>
-    {{~else~}}
-    {{{./content}}}
-    {{~/if~}}
+      <a class="breadcrumb-home" href="{{{relativize (or page.componentVersion.url site.homeUrl)}}}" aria-label="Document home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v11h5v-6h4v6h5V9"/></svg>
+      </a>
+    </li>
+    {{#if page.breadcrumbs}}
+    {{#each page.breadcrumbs}}
+    <li{{#if @last}} aria-current="page"{{/if}}>
+      {{#if @last}}
+      <span>{{{./content}}}</span>
+      {{else}}
+      {{#if (and ./url (eq ./urlType 'internal'))}}
+      <a href="{{{relativize ./url}}}">{{{./content}}}</a>
+      {{else}}
+      <span>{{{./content}}}</span>
+      {{/if}}
+      {{/if}}
     </li>
     {{/each}}
-  </ul>
-  {{/if}}
+    {{else}}
+    <li aria-current="page"><span>{{{page.title}}}</span></li>
+    {{/if}}
+  </ol>
 </nav>

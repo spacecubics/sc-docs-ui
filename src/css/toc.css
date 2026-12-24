@@ -3,7 +3,7 @@
 }
 
 .toc.sidebar .toc-menu {
-  margin-right: 0.75rem;
+  margin-top: 1.25rem;
   max-height: var(--toc-height);
   overflow-y: auto;
   overscroll-behavior: none;
@@ -44,7 +44,7 @@
 }
 
 .toc .toc-section:first-child h3 {
-  padding-top: 2rem;
+  padding-top: 0;
 }
 
 @media screen and (min-width: 1024px) {
@@ -65,7 +65,7 @@
   color: inherit;
   border-left: 2px solid var(--toc-border-color);
   display: inline-block;
-  padding: 0.25rem 0 0.25rem calc(0.5rem + 0.75rem * var(--toc-depth, 0));
+  padding: 0.15rem 0 0.15rem calc(0.5rem + 0.75rem * var(--toc-depth, 0));
   text-decoration: none;
 }
 
@@ -85,4 +85,65 @@
 
 .sidebar.toc .toc-menu a:focus {
   background: var(--panel-background);
+}
+
+.doc .toc-picker {
+  border-bottom: 1px solid var(--panel-border-color);
+  border-top: 1px solid var(--panel-border-color);
+  margin: 0;
+  padding: 0.75rem 0;
+}
+
+.doc .toc-picker > summary {
+  font-size: calc(15 / var(--rem-base) * 1rem);
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.doc .toc-picker > summary::before,
+.doc .toc-picker > summary::after {
+  left: 0;
+}
+
+.doc .toc-picker > summary:focus-visible {
+  outline: 2px solid var(--link-font-color);
+  outline-offset: 3px;
+}
+
+.doc .toc-picker[open] .toc-menu {
+  margin-top: 1rem;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+@media screen and (max-width: 1279.5px) {
+  html.is-clipped--toc {
+    overflow-y: hidden;
+  }
+
+  aside.toc.sidebar {
+    background: var(--body-background);
+    border-left: 1px solid var(--panel-border-color);
+    bottom: 0;
+    display: block;
+    position: fixed;
+    right: 0;
+    top: var(--toolbar-height);
+    visibility: hidden;
+    width: min(20rem, 90vw);
+    z-index: var(--z-index-nav);
+  }
+
+  aside.toc.sidebar.is-active {
+    box-shadow: -0.5rem 0 2rem #0002;
+    visibility: visible;
+  }
+
+  .toc.sidebar .toc-menu {
+    height: 100%;
+    margin: 0;
+    max-height: none;
+    padding: 1rem;
+    position: static;
+  }
 }
